@@ -1,0 +1,123 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Report Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .report-card-header {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border-left: 5px solid #2563eb;
+        }
+        .student-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .info-item {
+            font-size: 0.95rem;
+            color: #334155;
+        }
+        .info-item span {
+            color: #64748b;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1>Student Performance Report</h1>
+                    <p class="subtitle">Individual Academic Statement</p>
+                </div>
+                <a href="/index" class="btn-primary" style="background-color: #475569;">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </header>
+
+            <div class="report-card-header">
+                <h3 style="color: #0f172a; font-size: 1.15rem;"><i class="fas fa-graduation-cap"></i> Profile Summary</h3>
+                <div class="student-info-grid">
+                    <div class="info-item"><span>Name:</span> <strong>{{ student.name }}</strong></div>
+                    <div class="info-item"><span>Roll Number:</span> <strong>{{ student.roll_number }}</strong></div>
+                    <div class="info-item"><span>Status:</span> <span style="color: #16a34a; background: #dcfce7; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">ACTIVE</span></div>
+                </div>
+            </div>
+
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+                <h3 style="font-size: 1rem; color: #334155; margin-bottom: 15px;"><i class="fas fa-plus-circle" style="color: #2563eb;"></i> Add / Update Subject Marks</h3>
+                
+                <form action="/add_marks/{{ student.roll_number }}" method="POST" style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
+                    <div style="flex: 1; min-width: 150px;">
+                        <label style="display:block; font-size: 0.8rem; color: #64748b; font-weight:500; margin-bottom:6px;">Course Code</label>
+                        <input type="text" name="course_code" placeholder="e.g. CSE301, MAT102" required style="width:100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; font-size: 0.9rem;">
+                    </div>
+                    
+                    <div style="flex: 1; min-width: 150px;">
+                        <label style="display:block; font-size: 0.8rem; color: #64748b; font-weight:500; margin-bottom:6px;">Marks Obtained</label>
+                        <input type="number" name="marks" step="0.1" min="0" max="100" placeholder="e.g. 85.5" required style="width:100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; font-size: 0.9rem;">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="padding: 11px 24px; border: none; cursor: pointer; font-size: 0.9rem; height: 41px;">
+                        Submit Marks
+                    </button>
+                </form>
+            </div>
+
+            <section class="data-section">
+                <div class="section-header">
+                    <h2>Marksheet Component</h2>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-book"></i> Course Code</th>
+                                <th><i class="fas fa-poll"></i> Marks Obtained</th>
+                                <th><i class="fas fa-star"></i> Grade Point</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in results %}
+                            <tr>
+                                <td style="font-weight: 600; color: #0f172a;">{{ result.course_code }}</td>
+                                <td><span style="font-weight: 600; font-size: 1.05rem;">{{ result.marks }}</span> / 100</td>
+                                <td>
+                                    {% if result.marks >= 90 %}
+                                        <span style="color: #16a34a; font-weight: bold;">A+ (Outstanding)</span>
+                                    {% elif result.marks >= 80 %}
+                                        <span style="color: #2563eb; font-weight: bold;">A (Very Good)</span>
+                                    {% elif result.marks >= 70 %}
+                                        <span style="color: #4f46e5; font-weight: bold;">B (Good)</span>
+                                    {% else %}
+                                        <span style="color: #ea580c; font-weight: bold;">C (Average)</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: #888; padding: 30px;">
+                                    No marks allocated yet for this student.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

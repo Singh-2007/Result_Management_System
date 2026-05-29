@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* Global Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Apply the fancy Poppins font */
+    background-color: #eef2f5; /* Light gray background */
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: #ffffff; /* White background for the container */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Add a nice subtle shadow */
+}
+
+h1, h2 {
+    color: #0056b3; /* A nice blue color */
+    margin-bottom: 25px; /* Add some space below headings */
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Link Styling */
+a {
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #003366;
+    text-decoration: underline;
+}
+
+/* Form Styling (as in your image) */
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+form input[type="text"],
+form input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* New List Styling */
+ul {
+    list-style: none; /* Remove default bullet points */
+    padding: 0;
+    margin-top: 20px;
+}
+
+li {
+    background-color: #f9f9f9; /* Light background for list items */
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex; /* To align items horizontally */
+    justify-content: space-between; /* Pushes text and link to opposite ends */
+    align-items: center; /* Vertically centers content */
+}
+
+li a {
+    font-weight: normal; /* Adjust link font weight within list items */
+}
+
+
+
+
+
+/* Table Styling for readability */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Borders touch each other */
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #0056b3;
+    color: white;
+    font-weight: 600;
+}
+
+/* Alternating row colors for better readability */
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}

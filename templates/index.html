@@ -1,0 +1,103 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Management Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1>Result Management System</h1>
+                    <p class="subtitle">Academic Year Performance Panel</p>
+                </div>
+                <a href="/add_student" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add New Student
+                </a>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <section class="data-section">
+                <div class="section-header">
+                    <h2>Student List</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="studentSearch" onkeyup="searchStudent()" placeholder="Search by name or roll number...">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-id-card"></i> Roll Number</th>
+                                <th><i class="fas fa-user"></i> Student Name</th>
+                                <th style="text-align: right;"><i class="fas fa-cogs"></i> Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+    {% for student in students %}
+    <tr>
+        <td class="roll-col">{{ student.roll_number }}</td>
+        <td class="name-col"><strong>{{ student.name }}</strong></td>
+        <td style="text-align: right; display: flex; justify-content: flex-end; gap: 10px;">
+            <a href="/view_results/{{ student.roll_number }}" class="btn-action">
+                View Results <i class="fas fa-arrow-right"></i>
+            </a>
+            
+            <form action="/delete_student/{{ student.roll_number }}" method="POST" style="margin: 0;" onsubmit="return confirm('Kya aap sach mein is student ka data delete karna chahte hain?');">
+                <button type="submit" class="btn-action" style="background-color: #fee2e2; color: #b91c1c; border: none; cursor: pointer;">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3" style="text-align: center; color: #888; padding: 30px;">
+            No students found. Click "Add New Student" to get started.
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function searchStudent() {
+            let input = document.getElementById('studentSearch').value.toLowerCase();
+            let tableRows = document.getElementById('studentTableBody').getElementsByTagName('tr');
+
+            for (let i = 0; i < tableRows.length; i++) {
+                let rollCol = tableRows[i].getElementsByClassName('roll-col')[0];
+                let nameCol = tableRows[i].getElementsByClassName('name-col')[0];
+                
+                if (rollCol || nameCol) {
+                    let textValue = (rollCol.textContent || rollCol.innerText) + " " + (nameCol.textContent || nameCol.innerText);
+                    if (textValue.toLowerCase().indexOf(input) > -1) {
+                        tableRows[i].style.display = "";
+                    } else {
+                        tableRows[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
